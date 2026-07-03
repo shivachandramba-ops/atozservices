@@ -1,0 +1,70 @@
+/* ==========================================================================
+   DOMUS — responsive.css — Breakpoint overrides (mobile-first cascades down)
+   ========================================================================== */
+
+/* ---- Large desktops already covered by base styles ---- */
+
+/* ---- Tablets / small desktops ---- */
+@media (max-width: 1080px) {
+  .hero-content { grid-template-columns: 1fr; text-align: left; gap: 3.5rem; }
+  .hero-visual { max-width: 460px; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .intro-figure { max-width: 420px; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-row { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
+  .steps-row::before { display: none; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .cta-band { grid-template-columns: 1fr; text-align: center; }
+  .cta-band .cta-actions { justify-content: center; }
+  .footer-grid { grid-template-columns: 1fr 1fr; row-gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-sidebar { position: static; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .two-col { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* ---- Navbar / mobile menu breakpoint ---- */
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .nav-call { display: none; }
+  .menu-toggle { display: flex; }
+}
+
+/* ---- Tablets (portrait) & large phones ---- */
+@media (max-width: 768px) {
+  .section { padding: var(--space-xl) 0; }
+  h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
+  h2 { font-size: clamp(1.7rem, 6vw, 2.2rem); }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; }
+  .hero-trust { gap: 1.4rem; }
+  .float-badge { display: none; }
+  .feature-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .gallery-item.wide { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .cta-band { padding: 2.4rem 1.6rem; }
+  .section-head-row { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  .lightbox-nav { display: none; }
+  .services-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .policy-toc { position: static; margin-bottom: 2rem; }
+  .stats-band { padding: 2.6rem 1.4rem; }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 560px) {
+  .container { padding: 0 1.15rem; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 140px; }
+  .hero-card { padding: 1.5rem; }
+  .contact-info-card, .contact-form-card { padding: 1.6rem; }
+  .price-card { padding: 1.5rem; }
+  .btn { width: 100%; }
+  .service-actions { flex-direction: column; }
+  .floating-actions { right: 1rem; bottom: 1rem; }
+  .fab { width: 48px; height: 48px; font-size: 1.15rem; }
+  .error-code { font-size: 5rem; }
+}

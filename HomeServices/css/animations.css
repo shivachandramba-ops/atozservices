@@ -1,0 +1,77 @@
+/* ==========================================================================
+   DOMUS — animations.css — Custom motion beyond AOS defaults
+   ========================================================================== */
+
+/* Counter number pop */
+@keyframes numPop {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.stat-item .num.counted { animation: numPop 0.4s var(--ease-out); }
+
+/* Fade-in utility (used where AOS is skipped, e.g. dynamically inserted nodes) */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.js-fade-in { animation: fadeInUp 0.7s var(--ease-out) both; }
+
+/* Blueprint line draw (SVG hero) */
+.blueprint-line {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: drawLine 3.2s var(--ease-out) forwards;
+}
+.blueprint-line.delay-1 { animation-delay: 0.3s; }
+.blueprint-line.delay-2 { animation-delay: 0.6s; }
+.blueprint-line.delay-3 { animation-delay: 0.9s; }
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+.blueprint-dot { opacity: 0; animation: dotIn 0.6s ease-out forwards; }
+.blueprint-dot.delay-1 { animation-delay: 1.4s; }
+.blueprint-dot.delay-2 { animation-delay: 1.7s; }
+.blueprint-dot.delay-3 { animation-delay: 2s; }
+.blueprint-dot.delay-4 { animation-delay: 2.3s; }
+@keyframes dotIn { from { opacity: 0; transform: scale(0); } to { opacity: 0.8; transform: scale(1); } }
+
+/* Marquee for trust strip (optional use) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+
+/* Ambient float used by hero background shapes */
+@keyframes ambientDrift {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(14px, -18px) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+.ambient-shape { animation: ambientDrift 9s ease-in-out infinite; }
+
+/* Skeleton shimmer for placeholder images while "loading" */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.img-lazy-loading {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.09) 37%, rgba(255,255,255,0.02) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease infinite;
+}
+
+/* Ripple keyframe lives in style.css alongside .btn to keep specificity local */
+
+/* Card icon nudge on hover */
+.service-icon-badge { transition: transform 0.4s var(--ease-out); }
+.service-card:hover .service-icon-badge { transform: translateY(-3px) rotate(-6deg); }
+
+/* Mobile drawer link stagger */
+.mobile-drawer a { opacity: 0; transform: translateY(14px); transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out); }
+.mobile-drawer.open a { opacity: 1; transform: translateY(0); }
+.mobile-drawer.open a:nth-child(1) { transition-delay: 0.05s; }
+.mobile-drawer.open a:nth-child(2) { transition-delay: 0.1s; }
+.mobile-drawer.open a:nth-child(3) { transition-delay: 0.15s; }
+.mobile-drawer.open a:nth-child(4) { transition-delay: 0.2s; }
+.mobile-drawer.open a:nth-child(5) { transition-delay: 0.25s; }
+.mobile-drawer.open a:nth-child(6) { transition-delay: 0.3s; }
